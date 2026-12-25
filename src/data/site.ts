@@ -8,10 +8,12 @@ export const profile = {
   cv: '/cv/arnaud_etienne_CV.pdf',
   jobTitle: 'Software Engineer',
   intro: "Welcome to my personal website 👋 I'm Arnaud, a software engineer from Belgium 🇧🇪",
-  // HTML allowed in `about` and `interests` (stripped for llms.txt).
+  // HTML allowed in `about`, `now` and `interests` (stripped for llms.txt).
   about:
     'Full-stack engineer with a backend-heavy focus, comfortable writing solid SQL and designing event-driven systems (RabbitMQ). Cares about test coverage as a tool for confidence rather than a box to tick. At ease across the infra stack, from Docker and Kubernetes to Terraform and CI/CD <span class="ink">("Started from Heroku, now we here.")</span>. Uses AI coding assistants daily as leverage on top of solid fundamentals. Values clean, readable solutions, mentoring, thorough code reviews and honest technical feedback.',
-  now: 'Software Engineer at Commuty, since Nov 2023.',
+  // Current employer, for the JSON-LD. Update together with `now`.
+  employer: { name: '4G Clinical', href: 'https://www.4gclinical.com/' },
+  now: 'Software Engineer at <a href="https://www.4gclinical.com/" target="_blank" class="ink underline">4G Clinical</a>, since Nov 2026.',
   interests:
     'Off the keyboard: hiking, squash, skiing in the 4 Vallées, beers with friends, sci-fi/fantasy, catching up on classic video games, and <a href="https://chez.arn0.be" target="_blank" class="ink underline">eating</a>.',
   stack: ['Rails', 'Quarkus', 'JS', 'PostgreSQL', 'RabbitMQ', 'Docker', 'Kubernetes', 'Terraform', 'AWS'],
@@ -136,7 +138,7 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    when: '2023-11 → now',
+    when: '2023-11 → 2026-11',
     role: 'Software Engineer',
     org: 'Commuty',
     href: 'https://commuty.com',

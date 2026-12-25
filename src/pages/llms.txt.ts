@@ -13,7 +13,7 @@ export const GET: APIRoute = () => {
 
 ${text(profile.about)}
 
-Currently: ${profile.now}
+Currently: ${text(profile.now)}
 
 Stack: ${profile.stack.join(', ')}.
 
@@ -42,8 +42,7 @@ ${projects.map((p) => `- [${title(p.title)}](${p.href})${p.wip ? ' (work in prog
 ## Links
 
 - [Website](${profile.url})
-- [CV (PDF)](${abs(profile.cv)})
-${links.map((l) => `- [${l.label}](${l.href})`).join('\n')}
+${/* `- [CV (PDF)](${abs(profile.cv)})\n` + */ ''}${links.map((l) => `- [${l.label}](${l.href})`).join('\n')}
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

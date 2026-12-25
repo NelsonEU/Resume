@@ -1,9 +1,8 @@
 ---
 import '../styles/global.css';
-import { profile, links, hardcover, experience, education } from '../data/site';
+import { profile, links, hardcover, education } from '../data/site';
 
 const image = new URL(profile.image, Astro.site).href;
-const current = experience[0];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -16,7 +15,7 @@ const jsonLd = {
   sameAs: [...links.map((l) => l.href), hardcover.profile],
   jobTitle: profile.jobTitle,
   knowsAbout: profile.knowsAbout,
-  worksFor: { '@type': 'Organization', name: current.org, url: current.href },
+  worksFor: { '@type': 'Organization', name: profile.employer.name, url: profile.employer.href },
   alumniOf: { '@type': 'CollegeOrUniversity', name: education.org, url: education.href },
 };
 ---

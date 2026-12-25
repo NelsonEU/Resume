@@ -40,7 +40,7 @@ import { profile, articles, projects, experience, education, links, hardcover } 
   <section id="now" class="two reveal">
     <div class="stack">
       <SectionTitle cmd="cat now.txt" label="Now" />
-      <p class="now-line">{profile.now}</p>
+      <p class="now-line" set:html={profile.now} />
       <p class="muted small-text" set:html={profile.interests} />
     </div>
     <div class="stack">
@@ -55,7 +55,7 @@ import { profile, articles, projects, experience, education, links, hardcover } 
   <section id="cv">
     <div class="section-head">
       <SectionTitle cmd="cat experience.log" label="Experience and education" />
-      <a href={profile.cv} target="_blank" class="btn mono">download cv.pdf ↓</a>
+      {/* <a href={profile.cv} target="_blank" class="btn mono">download cv.pdf ↓</a> */}
     </div>
     {experience.map((item) => <ExperienceItem item={item} />)}
     <ExperienceItem item={education} />
